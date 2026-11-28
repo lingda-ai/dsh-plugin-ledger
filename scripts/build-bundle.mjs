@@ -42,6 +42,10 @@ const next = {
   exports: main.exports,
   engines: main.engines,
   dsh: main.dsh,
+  repository: main.repository,
+  homepage: main.homepage,
+  bugs: main.bugs,
+  keywords: main.keywords,
   peerDependencies: main.peerDependencies,
   publishConfig: { access: 'public' },
 }
