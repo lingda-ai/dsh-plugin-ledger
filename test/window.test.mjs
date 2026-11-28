@@ -72,8 +72,9 @@ test('covered：最老条目早于窗口起点才算完整', () => {
 })
 
 test('snapshot 只在请求窗口时带 window', () => {
+  // 用相对当前时间：snapshot 不接受 now 参数，写死 NOW 的条目会随时间被挤出窗口
   const s = store()
-  s.recordEntry('session-a', entry(NOW - 60000, 0.3))
+  s.recordEntry('session-a', entry(Date.now() - 60000, 0.3))
   assert.equal(s.snapshot('session-a').window, null, '不请求就不带，不冒充 0')
   const withWindow = s.snapshot('session-a', { windowHours: 24 })
   assert.ok(withWindow.window)
@@ -83,8 +84,8 @@ test('snapshot 只在请求窗口时带 window', () => {
 
 test('buildPanelPayload 把 window 落进 payload', () => {
   const s = store()
-  s.recordEntry('session-a', entry(NOW - 60000, 0.3))
-  const snapshot = s.snapshot('session-a', { windowHours: 24 })
+  s.recordEntry('session-a', entry(Date.now() - 60000, 0.3))
+  const snapshot = s.snapshot('session-a', { windowHours: 24, now: NOW })
   const { payload } = buildPanelPayload(snapshot, { sources: [], sourceCount: 0 }, { maxBytes: 262144 })
   assert.ok(payload.window, 'payload 带 window')
   assert.equal(payload.window.cost, 0.3)

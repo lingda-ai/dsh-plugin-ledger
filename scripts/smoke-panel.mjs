@@ -112,7 +112,10 @@ try {
         if (typeof range?.limit !== 'number') throw new Error('read 必须给 range.limit')
         const text = readFileSync(absolutePath, 'utf8')
         const lines = text.split('\n')
-        const page = lines.slice(range.offset ?? 0, (range.offset ?? 0) + range.limit)
+        // 宿主的分页 offset 是 1 起始的「首页行号」，切数组要减 1；
+        // 按 0 起始切会把快照第一行的 '{' 丢掉，JSON 必然解析失败。
+        const start = Math.max(0, (range.offset ?? 1) - 1)
+        const page = lines.slice(start, start + range.limit)
         return { ok: true, value: { text: page.join('\n'), offset: range.offset ?? 0, lines: page.length, eof: page.length < range.limit } }
       },
     },
@@ -121,11 +124,11 @@ try {
   const view = await createFetchView({ remote })(sessionId)
   check('PANEL-7', '客户端 stat→read→JSON.parse 读到同一份快照', view !== null && view.sessionId === sessionId)
   check('PANEL-8', '两侧口径一致（金额、条目数、四档）',
-    view !== null &&
+    view !== null && !view.error &&
       Math.abs(view.totals.cost.amount - raw.totals.cost.amount) < 1e-12 &&
       view.totals.entries === raw.totals.entries &&
       view.totals.cost.parts.input === raw.totals.cost.parts.input,
-    view === null ? 'view=null' : `amount=${view.totals.cost.amount}`)
+    view === null ? 'view=null' : view.error ? `view.error=${view.error}` : `amount=${view.totals.cost.amount}`)
 
   const missing = await createFetchView({ remote })('session-not-there')
   check('PANEL-9', '没有快照的会话返回 null（不是错误）', missing === null)
