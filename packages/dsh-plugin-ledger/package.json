@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-ledger",
-  "version": "0.1.18",
+  "version": "0.1.19",
   "description": "DSH 插件搜索入口：运行时账本（成本/用量观测）。自包含单包，不依赖其他 npm 包，便于从镜像源安装。",
   "license": "Apache-2.0",
   "keywords": [
@@ -61,7 +61,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://gitee.com/linzhengtong/dsh-plugin-ledger.git"
+    "url": "git+https://github.com/lingda-ai/dsh-plugin-ledger.git"
   },
   "homepage": "https://gitee.com/linzhengtong/dsh-plugin-ledger#readme",
   "bugs": {
