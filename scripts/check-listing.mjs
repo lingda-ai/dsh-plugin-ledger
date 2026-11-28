@@ -151,8 +151,13 @@ if (!offline && !tarball) {
       code('tarball 可下载（✅ Published 不算判据）', true, v.dist?.tarball ?? '')
       const got = await fetch(v.dist.tarball)
       code('tarball 真能下载', got.ok, `HTTP ${got.status}`)
+      // registry 会归一化键顺序，直接 JSON.stringify 比较会把内容相同判成不一致
+      const canon = (x) => JSON.stringify(x, (_k, val) =>
+        val && typeof val === 'object' && !Array.isArray(val)
+          ? Object.fromEntries(Object.keys(val).sort().map((k) => [k, val[k]]))
+          : val)
       code('npm 侧 manifest 与本包一致（市场读的是 registry metadata，不读包内）',
-        JSON.stringify(v.dsh ?? null) === JSON.stringify(pkg.dsh ?? null), 'dsh 字段一致')
+        canon(v.dsh ?? null) === canon(pkg.dsh ?? null), 'dsh 字段逐键一致（键序已归一）')
     }
   } catch (e) {
     fail('registry 可查询', e.code ?? e.message)
