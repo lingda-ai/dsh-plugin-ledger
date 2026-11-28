@@ -38,7 +38,7 @@
     "docs/wire-format.md"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=22.6"
   },
   "dsh": {
     "bundle": {

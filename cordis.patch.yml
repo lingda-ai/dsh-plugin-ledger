@@ -1,5 +1,4 @@
-# @lingda-ai/ledger —— 运行时账本（旁路观测 + 决策注入）
-# 生态发布名：dsh-plugin-ledger
+# @lingda-ai/dsh-plugin-ledger —— 运行时账本（旁路观测 + 决策注入）
 - insert:
     - id: lingda-ledger
       name: "@lingda-ai/ledger"

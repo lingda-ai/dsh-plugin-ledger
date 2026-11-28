@@ -47,6 +47,9 @@ run_smoke scripts/smoke-dsh.mjs
 echo "== 面板链路冒烟（落盘 → 读回，口径一致）=="
 node scripts/smoke-panel.mjs
 
+echo "== 插件市场收录合规（离线：字段/包体/安装期脚本）=="
+node scripts/check-listing.mjs --offline
+
 echo "== 真机端到端（默认 SKIP；加 --real-host 或 REAL_HOST=1 开启）=="
 if [[ "${1:-}" == "--real-host" || "${REAL_HOST:-0}" == "1" ]]; then
   # 真机链路需要能被 DSH 真实加载的 profile，故必须指定 DSH 工程根
