@@ -40,7 +40,7 @@ fi
 grep -E "^ℹ (tests|pass|fail) |^# 沙箱" "$LOG" | sed 's/^/  /'
 
 echo "== 2/3 重建 wrapper $VERSION（lib 同步 + client 按 wrapper 包名重建）"
-node scripts/build-bundle.mjs "$VERSION" | sed 's/^/  /'
+node scripts/build-client.mjs | sed 's/^/  /'
 
 echo "== 3/3 发布（$MODE）"
 if [ "$MODE" = "--publish" ]; then
@@ -48,7 +48,6 @@ if [ "$MODE" = "--publish" ]; then
   [ -n "$who" ] || { echo "✗ 未登录 npm（先 npm login 或写入 _authToken）" >&2; exit 1; }
   echo "  账号：$who"
 fi
-cd packages/dsh-plugin-ledger
 node -e "const p=require('./package.json');if(p.version!=='$VERSION')throw new Error('版本未生效: '+p.version);console.log('  待发：'+p.name+'@'+p.version)"
 if [ "$MODE" = "--publish" ]; then
   npm publish --access public

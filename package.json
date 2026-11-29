@@ -1,9 +1,9 @@
 {
-  "name": "@lingda-ai/ledger",
-  "version": "0.1.19",
+  "name": "@lingda-ai/dsh-plugin-ledger",
+  "version": "0.1.20",
   "license": "Apache-2.0",
   "type": "module",
-  "description": "DSH 运行时账本：旁路计量 Agent 的 token 与成本，并据预算对下一次请求做决策",
+  "description": "DSH 插件：运行时账本（成本/用量观测）。右栏面板按会话显示 token、费用与缓存命中率，带预算守卫，并向模型注册 ledger_query 工具。自包含单包，零运行时依赖，便于从任意镜像源安装。",
   "keywords": [
     "dsh",
     "dsh-plugin",
@@ -34,8 +34,7 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "docs/technical.md",
-    "docs/wire-format.md"
+    "docs"
   ],
   "engines": {
     "node": ">=22.6"

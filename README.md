@@ -11,7 +11,11 @@ DSH 右侧栏的**会话成本仪表**：这次会话花了多少、花在哪一
 ## 30 秒上手
 
 ```bash
-dsh plugin --profile <你的 profile> add @lingda-ai/dsh-plugin-ledger
+# 官方源（推荐）
+dsh plugin --profile web add @lingda-ai/dsh-plugin-ledger
+
+# 国内镜像慢或连不上时，先换源再装
+dsh plugin --profile web add @lingda-ai/dsh-plugin-ledger --registry https://registry.npmjs.org/
 ```
 
 装完打开右侧栏的「**账本**」标签页即可；空白右栏的引导页里也有入口。
@@ -109,6 +113,27 @@ JSON
 - **内置价表的日期是 2026-11-19**，厂商调价后用 `pricing.json` 覆盖，面板脚注会显示这个日期，不假装"实时"。
 - **面板数据来自 Host 落盘快照**：刚重启、或恰好没有模型调用时，面板会显示"还没有成本快照"，
   下一次调用后自动出现（轮询 5 秒）。
+
+## 权限与兼容
+
+**读写的路径**（除此之外不碰任何文件，全部在本机）
+
+| 路径 | 用途 |
+|---|---|
+| `~/.dsh/ledger/<会话>.json` | 每次会话的成本快照，面板与其它插件只读消费 |
+| `~/.dsh/ledger/archive/` | 会话归档明细，用于按来源归因 |
+| `~/.dsh/ledger/pricing.json` | 你覆盖的费率（可选，缺省用内置价表） |
+| `~/.dsh/profiles/<profile>/` | 只读宿主会话记录，用于还原 token 用量 |
+
+**网络**：无。不发外部请求，不采集遥测，不上报任何使用数据。
+
+**兼容**
+
+- DSH `0.1.7-rc.2` 真机实测通过，7 项断言全过：条目已入账、金额与手算一致、无未知条目、四档拆分齐全、缓存节省可算、路由已识别、生成时间是 ISO 格式
+- Node `>= 22.6`（与 dsh 本体的运行时要求对齐）
+- 宿主形态：`dsh web` 与 Desktop 均有右侧栏；纯终端会话没有右栏，面板不出现但计量照常
+
+**依赖**：零运行时依赖。`dsh.bundle` 的 patch 与浏览器端 client 都打在包内，装完即生效，不需要重新构建，也不会触发包管理器的构建脚本拦截。
 
 ## 卸载
 

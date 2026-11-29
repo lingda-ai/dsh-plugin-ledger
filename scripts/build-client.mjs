@@ -16,7 +16,7 @@
 //
 // 用法：
 //   node scripts/build-client.mjs            # 主包 @lingda-ai/ledger
-//   node scripts/build-client.mjs --pkg packages/dsh-plugin-ledger
+//   node scripts/build-client.mjs --pkg <包目录>（默认即仓库根）
 import { readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'

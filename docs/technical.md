@@ -391,7 +391,7 @@ Desktop 宿主启动阶段直接停住（用户看到"以安全模式重启"）�
 修法是把发布物变成宿主契约要求的 loader 形态，并让构建成为发布前不可跳过的一步：
 
 - `lib/client.src.js`（源码，单测/脚本用）→ `scripts/build-client.mjs` → `lib/client.js`（产物，零 import/export）；
-- `id` 取安装后的包名（转发包要按自己的包名重建，见 `scripts/build-bundle.mjs`）；
+- `id` 取安装后的包名（仓库根就是发布包，按根 package.json 的 name 重建，见 `scripts/build-client.mjs`）；
 - React 只经 factory 的 `require("react")`；
 - `test/client-bundle.test.mjs` 在 `node:vm` 里用假 `window.__ModuleLoader__` 加载产物，断言形态；
 - `scripts/ci.sh` 校验产物与源同步（重建后 `git diff` 必须为空）。

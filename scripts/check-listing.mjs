@@ -9,7 +9,7 @@
  *
  * 用法：
  *   node scripts/check-listing.mjs [--tarball <path>] [--offline]
- *   不给 --tarball 时，检查 packages/dsh-plugin-ledger 的当前目录（即将要发布的内容）
+ *   不给 --tarball 时，检查仓库根目录（根 package.json 就是发布包）
  *
  * 退出码 0＝全部满足；非 0＝有字段会被扫描器拒掉。
  */
@@ -47,7 +47,7 @@ if (tarball) {
   stage = join(stage, 'package')
   cleanup = async () => rm(dirname(stage), { recursive: true, force: true })
 } else {
-  stage = join(root, 'packages/dsh-plugin-ledger')
+  stage = root // 真单包：仓库根就是发布包
 }
 
 const pkg = JSON.parse(await readFile(join(stage, 'package.json'), 'utf8'))
