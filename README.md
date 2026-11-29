@@ -8,6 +8,8 @@ DSH 右侧栏的**会话成本仪表**：这次会话花了多少、花在哪一
 > 源码主干：[GitHub](https://github.com/lingda-ai/dsh-plugin-ledger)（收录、审计、Issue 以此为准）
 > 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-ledger)（访问更快，内容与主干同源）
 
+![账本面板：三种宽度下的真实渲染](docs/panel.png)
+
 ## 30 秒上手
 
 ```bash

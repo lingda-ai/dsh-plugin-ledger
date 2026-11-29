@@ -34,7 +34,8 @@
     "lib",
     "cordis.patch.yml",
     "README.md",
-    "docs"
+    "docs/*.md",
+    "docs/panel.png"
   ],
   "engines": {
     "node": ">=22.6"
