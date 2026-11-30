@@ -1,3 +1,6 @@
+> **本仓已合仓至 [lingda-ai/skyport-kit](https://github.com/lingda-ai/skyport-kit)**（2026-11-30）。
+> 后续开发与发版在合仓进行；本仓保留历史与已发布版本，不再更新。
+
 # 账本 · Ledger
 
 [![ci](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml)
