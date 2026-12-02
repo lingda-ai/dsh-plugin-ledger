@@ -13,13 +13,13 @@
     "deepseek-harness"
   ],
   "author": "LingDaAi",
-  "homepage": "https://gitee.com/linzhengtong/dsh-plugin-ledger#readme",
+  "homepage": "https://github.com/lingda-ai/dsh-plugin-ledger#readme",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/lingda-ai/dsh-plugin-ledger.git"
   },
   "bugs": {
-    "url": "https://gitee.com/linzhengtong/dsh-plugin-ledger/issues"
+    "url": "https://github.com/lingda-ai/dsh-plugin-ledger/issues"
   },
   "publishConfig": {
     "access": "public"
