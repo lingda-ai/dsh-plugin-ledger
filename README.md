@@ -26,6 +26,8 @@ dsh plugin --profile web add @lingda-ai/dsh-plugin-ledger
 dsh plugin --profile web add @lingda-ai/dsh-plugin-ledger --registry https://registry.npmjs.org/
 ```
 
+插件入口导出 `apply(ctx)`；装好之后在 DSH 的插件中心就能看到它的面板，卸载不影响宿主里其它插件。
+
 装完打开右侧栏的「**账本**」标签页即可；空白右栏的引导页里也有入口。
 
 ```
