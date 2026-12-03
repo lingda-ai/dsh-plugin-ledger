@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-ledger",
-  "version": "0.1.25",
+  "version": "0.1.26",
   "license": "Apache-2.0",
   "type": "module",
   "description": "DSH 插件：运行时账本（成本/用量观测）。右栏面板按会话显示 token、费用与缓存命中率，带预算守卫，并向模型注册 ledger_query 工具。自包含单包，零运行时依赖，便于从任意镜像源安装。",
@@ -10,7 +10,9 @@
     "ledger",
     "cost",
     "token-usage",
-    "deepseek-harness"
+    "deepseek-harness",
+    "session-cost",
+    "cost-ledger"
   ],
   "author": "LingDaAi",
   "homepage": "https://github.com/lingda-ai/dsh-plugin-ledger#readme",
@@ -54,8 +56,8 @@
     "catalog": {
       "category": "ui",
       "summary": {
-        "en": "Runtime cost ledger for DeepSeek Harness: a right-sidebar panel with per-session tokens, cost, cache-hit rate and a budget guard, plus a ledger_query tool so the agent can read its own spend.",
-        "zh": "运行时账本：右栏面板按会话显示 token 用量、费用与缓存命中率，带预算守卫；同时向模型注册 ledger_query 工具，让 agent 能自己查账。"
+        "en": "Session cost ledger (Ledger): a right-sidebar meter for what a session cost and where it went — tokens, spend and cache-hit rate per turn, plus a budget guard.",
+        "zh": "会话成本账本（Ledger）：右侧栏实时显示本次会话花了多少、花在哪一步，给出每轮 token、费用与缓存命中率，并带预算守卫。"
       },
       "capabilities": [
         "session",
