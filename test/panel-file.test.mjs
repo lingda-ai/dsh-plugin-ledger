@@ -288,3 +288,20 @@ test('会话标题会落进 payload（面板用它代替短 id）', () => {
   const noTitle = buildPanelPayload(snapshot, null, {})
   assert.equal(noTitle.payload.sessionTitle, null)
 })
+
+test('被节流挡下的最后一轮不会丢：到点自动补写一次', async () => {
+  const dir = tmpDir()
+  let writes = 0
+  const pub = createSnapshotPublisher({
+    dir,
+    intervalMs: 40,
+    snapshot: () => { writes += 1; return snap },
+    sources: () => srcs,
+  })
+  assert.equal(pub.schedule('s1'), true)
+  assert.equal(pub.schedule('s1'), false) // 这一轮的真实成本只能靠补写落地
+  await new Promise((resolve) => setTimeout(resolve, 80))
+  assert.equal(writes, 2)
+  assert.equal(pub.stats.writes, 2)
+  pub.dispose()
+})
