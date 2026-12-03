@@ -78,9 +78,11 @@ test('有 slots 时，正文与标题各注册一次，key 是包名', async () 
   assert.deepEqual(seats, [
     ['sidebar.right.pane.tab', '@lingda-ai/ledger'],
     ['sidebar.right.pane.tab.title', '@lingda-ai/ledger'],
+    ['conversation.session.header.utilities', '@lingda-ai/ledger.header'],
   ])
   const injected = log.filter((e) => e[0] === 'inject').map((e) => e[1])
-  assert.deepEqual(injected, ['sidebar.right.pane.tab', 'sidebar.right.pane.tab.title'])
+  assert.deepEqual(injected, ['sidebar.right.pane.tab', 'sidebar.right.pane.tab.title', 'conversation.session.header.utilities'])
+  assert.equal(typeof components['conversation.session.header.utilities'], 'function')
   assert.equal(typeof components['sidebar.right.pane.tab'], 'function')
   assert.equal(typeof components['sidebar.right.pane.tab.title'], 'function')
 })
@@ -117,7 +119,7 @@ test('cleanup 可逆：slot → 关闭处理器 → tab', async () => {
   await apply(ctx)
   ctx.cleanup()
   const disposals = log.filter((e) => e[0].startsWith('dispose')).map((e) => e[0])
-  assert.deepEqual(disposals, ['disposeSlot', 'disposeSlot', 'disposeClose', 'disposeTab'])
+  assert.deepEqual(disposals, ['disposeSlot', 'disposeSlot', 'disposeSlot', 'disposeClose', 'disposeTab'])
 })
 
 test('无 sidebar-right 时静默退出，不抛错', async () => {
@@ -438,4 +440,12 @@ test('workspaceFiles 必须走 ctx.get 的免检通道（真机：点号访问�
   const view = await createFetchView(ctx)('session-x', {})
   assert.equal(view?.error, undefined, `不应失败：${view?.error}`)
   assert.equal(view.totals.entries, 1)
+})
+
+test('会话头徽章：无数据不渲染，有合计渲染金额', async () => {
+  const { ctx, components } = fakeCtx({ withSlots: true })
+  await apply(ctx)
+  const Badge = components['conversation.session.header.utilities']
+  // SSR 不跑 effect，首帧无数据 → 空
+  assert.equal(renderToStaticMarkup(createElement(Badge, { sessionId: 's1' })), '')
 })

@@ -18,7 +18,7 @@ test("周报：总数、占比与规则表", () => {
         ],
     })
     assert.match(md, /判定总数：\*\*5\*\*/)
-    assert.match(md, /拦截 \*\*3\*\*（拦截占比 60.0%）/)
+    assert.match(md, /\*\*拦截 3\*\*（拦截占比 60.0%）/)
     assert.match(md, /`deny-rule:rm-recursive` \| 2/)
 })
 
