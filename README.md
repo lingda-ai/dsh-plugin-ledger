@@ -13,7 +13,7 @@ This project authorizes DSH Plugin (https://dsh-plugin.org/) to list this reposi
 
 [![ci](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml)
 
-DSH 右侧栏的**会话成本仪表**：这次会话花了多少、花在哪一步、还能问几次。
+DSH 右侧栏的**会话成本账本**（代号 Ledger）：这次会话花了多少、花在哪一步、还能问几次。
 
 > 安装包：`@lingda-ai/dsh-plugin-ledger`
 > 源码主干：[GitHub](https://github.com/lingda-ai/dsh-plugin-ledger)（收录、审计、Issue 以此为准）
