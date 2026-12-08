@@ -173,6 +173,11 @@ dsh plugin --profile <你的 profile> remove @lingda-ai/dsh-plugin-ledger
 rm -rf ~/.dsh/ledger          # 可选：删掉归档与费率覆盖
 ```
 
+## 装不上？进群
+
+- 微信搜一搜公众号 **「灵搭AI」**，关注后回复 **「群」** 拿入群方式（公众号码是静态码，不会过期）
+- 用法问题请开 [Discussions](https://github.com/lingda-ai/dsh-desktop/discussions)，答案能被搜到，不用在群里反复问
+
 ## 文档
 
 | 文档 | 内容 |
