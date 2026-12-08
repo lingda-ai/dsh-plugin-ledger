@@ -29,7 +29,7 @@ DSH 右侧栏的**会话成本账本**（代号 Ledger）：这次会话花了�
 > 源码主干：[GitHub](https://github.com/lingda-ai/dsh-plugin-ledger)（收录、审计、Issue 以此为准）
 > 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-ledger)（访问更快，内容与主干同源）
 
-![账本面板：三种宽度下的真实渲染](docs/panel.png)
+![账本面板：三种宽度下的真实渲染](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-plugin-ledger@main/docs/panel.png)
 
 ## 在 DSH Desktop 里长什么样
 
