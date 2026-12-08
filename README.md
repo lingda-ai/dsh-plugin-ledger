@@ -31,6 +31,12 @@ DSH 右侧栏的**会话成本账本**（代号 Ledger）：这次会话花了�
 
 ![账本面板：三种宽度下的真实渲染](docs/panel.png)
 
+## 在 DSH Desktop 里长什么样
+
+本插件落在侧边栏第一块「账本」，显示本次会话的花费、缓存命中与预算守卫。上面那张图就是真实渲染，同一份会话数据换了三种宽度。
+
+和它常一起装的是：[航油](https://github.com/lingda-ai/dsh-plugin-quota)、[空港](https://github.com/lingda-ai/dsh-plugin-skyport)。想一次装齐就直接用元包 [空港套件](https://github.com/lingda-ai/dsh-plugin-skyport-kit)。
+
 ## 30 秒上手
 
 ```bash
