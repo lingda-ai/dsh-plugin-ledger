@@ -1,6 +1,6 @@
 {
   "name": "@lingda-ai/dsh-plugin-ledger",
-  "version": "0.1.38",
+  "version": "0.1.39",
   "license": "Apache-2.0",
   "type": "module",
   "description": "DSH 插件：运行时账本（成本/用量观测）。右栏面板按会话显示 token、费用与缓存命中率，带预算守卫，并向模型注册 ledger_query 工具。自包含单包，零运行时依赖，便于从任意镜像源安装。",
@@ -41,7 +41,7 @@
   ],
   "engines": {
     "node": ">=22.6",
-    "dsh": ">=0.2.2-rc.5 <0.3.0-0"
+    "dsh": ">=0.2.2-rc.5 <0.4.0-0"
   },
   "dsh": {
     "bundle": {
@@ -71,9 +71,10 @@
       ]
     },
     "compatibility": {
-      "dsh": ">=0.2.2-rc.5 <0.3.0-0",
+      "dsh": ">=0.2.2-rc.5 <0.4.0-0",
       "dshReleases": {
-        "0.2.2-rc.5": "compatible"
+        "0.2.2-rc.5": "compatible",
+        "0.3.0-rc.1": "compatible"
       }
     }
   },
