@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Ledger",
+    "description": "Session cost ledger: a right-sidebar panel showing tokens, spend and cache-hit rate per session, with a budget guard and a ledger_query tool for the model."
+  }
+}

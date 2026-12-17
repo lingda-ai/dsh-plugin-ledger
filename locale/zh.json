@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "账本",
+    "description": "会话成本账本：右栏面板按会话显示每轮 token、费用与缓存命中率，带预算守卫，并向模型注册 ledger_query 工具。"
+  }
+}
