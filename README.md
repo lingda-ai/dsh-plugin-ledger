@@ -18,7 +18,7 @@ This project authorizes [DSH Plugin](https://dsh-plugin.org/) to list this repos
 
 > 安装包：`@lingda-ai/dsh-plugin-ledger`
 > 发版归属：本仓是 npm 上 `@lingda-ai/dsh-plugin-ledger` 的归属仓库，也是本包的源码主仓；开发、Issue 与 PR、发版都在本仓进行（2026-12-18 起，合仓仅保留元包与旧快照）。
-> 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-ledger)（访问更快，内容与主干同源）
+> 国内镜像：[Gitee](https://gitee.com/lingdaai/dsh-plugin-ledger)（访问更快，内容与主干同源）
 
 
 [![ci](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/lingda-ai/dsh-plugin-ledger/actions/workflows/ci.yml)
@@ -27,7 +27,7 @@ DSH 右侧栏的**会话成本账本**（代号 Ledger）：这次会话花了�
 
 > 安装包：`@lingda-ai/dsh-plugin-ledger`
 > 源码主干：[GitHub](https://github.com/lingda-ai/dsh-plugin-ledger)（收录、审计、Issue 以此为准）
-> 国内镜像：[Gitee](https://gitee.com/linzhengtong/dsh-plugin-ledger)（访问更快，内容与主干同源）
+> 国内镜像：[Gitee](https://gitee.com/lingdaai/dsh-plugin-ledger)（访问更快，内容与主干同源）
 
 ![账本面板：三种宽度下的真实渲染](https://cdn.jsdelivr.net/gh/lingda-ai/dsh-plugin-ledger@main/docs/panel.png)
 
