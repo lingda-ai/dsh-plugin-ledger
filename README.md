@@ -1,3 +1,8 @@
+> **本仓库已迁移 → [`lingdawork/dsh-plugin-ledger`](https://github.com/lingdawork/dsh-plugin-ledger)**
+> 本仓仅作只读存档，后续开发、Issue 与 Release 全部在新仓进行；npm 包名不变（`@lingda-ai/dsh-plugin-ledger`），已发布版本可继续安装。
+>
+> **This repository has moved → [`lingdawork/dsh-plugin-ledger`](https://github.com/lingdawork/dsh-plugin-ledger)**. This repo is a read-only archive; development, issues and releases continue in the new repo. The npm package name is unchanged (`@lingda-ai/dsh-plugin-ledger`).
+
 # 账本 Ledger · 空港套件
 
 > **空港套件 · Skyport Agent Ops**
